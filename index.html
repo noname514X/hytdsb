@@ -1,0 +1,75 @@
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HYTDSB</title>
+        <!-- 引入一个好看的字体 -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+        <style>
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+                background-color: #000000; /* 纯黑背景，科技感更强 */
+                overflow: hidden;
+                font-family: 'Orbitron', sans-serif; /* 使用引入的科技感字体 */
+            }
+
+            .container {
+                display: flex;
+                perspective: 800px; /* 增加3D效果的景深 */
+            }
+
+            .letter {
+                font-size: 10vw; /* 字体大小根据屏幕宽度自适应 */
+                font-weight: 900;
+                color: #00ff9d; /* 初始颜色，亮绿色 */
+                text-shadow: 0 0 5px #00ff9d, 0 0 15px #00ff9d, 0 0 30px #00ff9d; /* 霓虹灯光晕效果 */
+                transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), color 0.8s, text-shadow 0.8s;
+                animation: float 4s ease-in-out infinite; /* 添加上下浮动动画 */
+                margin: 0 0.1em;
+            }
+
+            /* 为每个字母设置不同的动画延迟，产生波浪效果 */
+            .letter:nth-child(1) { animation-delay: 0s; }
+            .letter:nth-child(2) { animation-delay: 0.2s; }
+            .letter:nth-child(3) { animation-delay: 0.4s; }
+            .letter:nth-child(4) { animation-delay: 0.6s; }
+            .letter:nth-child(5) { animation-delay: 0.8s; }
+            .letter:nth-child(6) { animation-delay: 1.0s; }
+
+            /* 鼠标悬停时的酷炫3D翻转效果 */
+            .container:hover .letter {
+                transform: rotateY(360deg);
+                color: #ff00de; /* 鼠标悬停时变为亮粉色 */
+                text-shadow: 0 0 5px #ff00de, 0 0 15px #ff00de, 0 0 30px #ff00de;
+            }
+
+            /* 定义浮动动画 */
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <span class="letter">H</span>
+            <span class="letter">Y</span>
+            <span class="letter">T</span>
+            <span class="letter">D</span>
+            <span class="letter">S</span>
+            <span class="letter">B</span>
+        </div>
+    </body>
+    </html>
+    
